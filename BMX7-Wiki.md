@@ -1,5 +1,3 @@
-# Bmx7 wiki
-
 Bmx7 is a routing-protocol implementation for Linux based operating systems enabling key features and enhancements for
 
 **Open, Decentralized, Individually Secured and Entrusted, Wireless, Mesh and Community Networks** 
