@@ -6,7 +6,7 @@ Bmx7 is a routing-protocol implementation for Linux based operating systems enab
 
 ## Quickstart
 
-A hands-on tutorial is given via the [README](https://github.com/bmx-routing/bmx7#bmx6) of the current master branch.
+A hands-on tutorial is given via the [README](https://github.com/bmx-routing/bmx7#bmx7) of the current master branch.
 
 ## Communication
 There is a [#bmx-routing:matrix.org](https://riot.im/app/#/room/#bmx-routing:matrix.org) channel to discuss usage and development
