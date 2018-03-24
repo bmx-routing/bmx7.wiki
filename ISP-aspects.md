@@ -2,7 +2,7 @@
 
 ### Everybodies perspective
 Want to:
-Use encrypted packet forwarding over mesh
+* Use encrypted packet forwarding over mesh (eg using wireguard)
 
 ### ISP/GW perspective
 Want to: 
