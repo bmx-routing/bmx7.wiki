@@ -26,36 +26,33 @@ Want to:
 
 ### Concrete feature and parameter proposal
 
-<pre>
-
---wgDev DEVNAME 
-  [udp-port PORT] 
-  <srcPrefix ADDRMASK [ 
-    delegate NETMASK/MIN 
-    [privacy PRIVVAL] 
-    [supportedClients IDDIR] ] > |
-  <srcAuto NETMASK/MAX 
-    [trustedDelegators IDDIR]
-    [srcPreference NETMASK]
-    [srcPrivacy PRIVVAL]
-    [wgOut OUTNAME] >
-
---wgOut OUTNAME
-  [wgDev DEVNAME]
-  <dst NETMASK/MIN/MAX>
-  [src NETMASK]
-  [trustedGws IDDIR]
-  [trustedDelegators IDDIR]
-  [minBandwidth BANDWIDTH]
-
---wgIn INNAME
-  <wgDev DEVNAME <
-    <dst NETMASK
+    --wgDev DEVNAME 
+      [udp-port PORT] 
+      <srcPrefix ADDRMASK [ 
+        delegate NETMASK/MIN 
+        [privacy PRIVVAL] 
+        [supportedClients IDDIR] ] > |
+      <srcAuto NETMASK/MAX 
+        [trustedDelegators IDDIR]
+        [srcPreference NETMASK]
+        [srcPrivacy PRIVVAL]
+        [wgOut OUTNAME] >
+    
+    --wgOut OUTNAME
+      [wgDev DEVNAME]
+      <dst NETMASK/MIN/MAX>
       [src NETMASK]
-      [bandwidth BANDWIDTH] > |
-    <wgOut OUTNAME>>>
+      [trustedGws IDDIR]
+      [trustedDelegators IDDIR]
+      [minBandwidth BANDWIDTH]
+    
+    --wgIn INNAME
+      <wgDev DEVNAME <
+        <dst NETMASK
+          [src NETMASK]
+          [bandwidth BANDWIDTH] > |
+        <wgOut OUTNAME> > >
 
-</pre>
 
 * DEVNAME := wireguard tunnel device name (e.g. wg0)
 * OUTNAME := Section name for outgoing wg-tunnel routes
