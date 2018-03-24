@@ -67,6 +67,6 @@ Want to:
 * BANDWIDTH := Bandwidth in bits/second
 
 ### Acronyms
-BW: bandwidth
-ISP: Internet Service Provider
-GW: Gateway to other network
+* BW: BandWidth
+* ISP: Internet Service Provider
+* GW: Gateway to other network
