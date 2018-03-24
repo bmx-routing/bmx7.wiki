@@ -26,32 +26,43 @@ Want to:
 
 ### Concrete feature and parameter proposal
 
-    --wgDev DEVNAME 
-      [udp-port PORT] 
-      <srcPrefix ADDRMASK [ 
-        delegate NETMASK/MIN 
-        [privacy PRIVVAL] 
-        [supportedClients IDDIR] ] > |
-      <srcAuto NETMASK/MAX 
-        [trustedDelegators IDDIR]
-        [srcPreference NETMASK]
-        [srcPrivacy PRIVVAL]
-        [wgOut OUTNAME] >
+    --wgDev DEVNAME                        // Specify a wg-tunnel device and src-address prefix
+      [udp-port PORT]                      // Optionally specify explicit endpoint port
+      <srcPrefix ADDRMASK [                // Set own static src-address and mask for device
+        delegate NETMASK/MIN               // Optionally offer prefix delegation of src-address ranges to
+                                           //  clients
+        [privacy PRIVVAL]                  // Optionally specify if prefix delegation supports anonymous
+                                           //  and/or public src-address ranges 
+        [supportedClients IDDIR] ] > |     // Optionally restrict wg-tunnel endpoint and prefix-delegation
+                                           //  service only to selected clients
+      <srcAuto NETMASK/MAX                 // Set own src-address and mask automatically based on prefix-
+                                           //  delegation offered by GW nodes
+        [trustedDelegators IDDIR]          // Optionally limit set of GWs considered for leasing a
+                                           //  delegated src-address prefix 
+        [srcPreference NETMASK]            // Optionally consider only prefix-delegation offers with
+                                           //  given src-address prefix
+        [srcPrivacy PRIVVAL]               // Optionally specify desired privacy mode for leased src-
+                                           //  addresses
+        [wgOut OUTNAME] >                  // Optionally consider only prefix-delegation offers if GW-
+                                           //  tunnel also offers tunnel routes as specified via given
+                                           //  OUTNAME
     
-    --wgOut OUTNAME
-      [wgDev DEVNAME]
-      <dst NETMASK/MIN/MAX>
-      [src NETMASK]
-      [trustedGws IDDIR]
-      [trustedDelegators IDDIR]
-      [minBandwidth BANDWIDTH]
+    --wgOut OUTNAME                        // Label for wg-tunnel-route searches
+      <dst NETMASK/MIN/MAX>                // Specify netmask for searched destination route
+      [wgDev DEVNAME]                      // Optionally bind search to particular DEVNAME
+      [ingress NETMASK]                    // Optionally consider only offered routes with
+                                           //  larger ingress filter 
+      [trustedGws IDDIR]                   // Optionally limit set of considered GWs
+      [trustedDelegators IDDIR]            // Optionally limit set of considered routes to those leased
+                                           //  by a trusted prefix delegator
+      [minBandwidth BANDWIDTH]             // Optionally consider only GWs satisfying given e2e bandwidth
     
-    --wgIn INNAME
-      <wgDev DEVNAME <
-        <dst NETMASK
-          [src NETMASK]
-          [bandwidth BANDWIDTH] > |
-        <wgOut OUTNAME> > >
+    --wgIn INNAME                          // Label for wg-tunnel-route offers to clients
+      <dst NETMASK>                        // Specify offered route 
+      [wgDev DEVNAME]                      // Optionally offer route only via given device
+      [ingress NETMASK]                    // Optionally accept only incoming tunnel traffic from given 
+                                           //  src addresses
+      [bandwidth BANDWIDTH]                // Optionally specify bandwidth to given route
 
 
 * DEVNAME := wireguard tunnel device name (e.g. wg0)
